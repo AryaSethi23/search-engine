@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Apex Trigger Generator</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    textarea { width: 100%; padding: 10px; }
+    button { padding: 10px 20px; margin-top: 10px; }
+    pre { background: #f4f4f4; padding: 15px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Salesforce Apex Trigger Generator</h1>
+  <textarea id="prompt" rows="6" placeholder="Enter your requirements..."></textarea><br>
+  <button id="generate">Generate Apex Code</button>
+  <pre id="output"></pre>
+
+  <script>
+    document.getElementById('generate').addEventListener('click', async () => {
+      const prompt = document.getElementById('prompt').value;
+      document.getElementById('output').textContent = 'Generating...';
+      const res = await fetch('/api/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt })
+      });
+      const data = await res.json();
+      document.getElementById('output').textContent = data.result;
+    });
+  </script>
+</body>
+</html>
